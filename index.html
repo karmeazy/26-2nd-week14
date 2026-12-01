@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Closed School Data Map — Main</title>
+  <meta name="description" content="학교가 문을 닫은 뒤, 새로운 쓰임이 생기기까지. 빈 부지에 남은 학교의 흔적을 살펴봅니다.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="afacad.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="site-navigation.css">
+  <script src="site-navigation.js" defer></script>
+</head>
+<body data-project-page="main">
+<div id="project-header" role="banner"><a class="project-emblem" href="index.html" aria-label="Closed School Data Map 메인"><img src="logo.svg" width="200" height="200" alt="Closed School Data Map"></a><nav class="project-menu" aria-label="주 메뉴"><a href="index.html" aria-current="page">main</a><a href="map.html">map</a><a href="statistic.html">statistics</a></nav></div>
+
+  <div class="page-layout">
+    <main id="stage" class="viewer-stage" aria-label="폐교 부지 3D 지도">
+      <img id="poster" src="poster.jpg" alt="학교가 사라진 뒤 남은 부지와 주변 마을의 3D 모습">
+      <canvas id="viewer" tabindex="0" aria-label="학교가 있던 자리. 드래그로 회전하고 휠로 확대합니다. 분홍색 학교를 클릭하면 입자로 흩어집니다." aria-describedby="interaction-copy"></canvas>
+      <button id="school-hint" class="school-hint" type="button" hidden aria-label="학교를 클릭해 사라지는 모습 보기">
+        <span class="hint-marker" aria-hidden="true"></span>
+        <span><span id="interaction-copy" class="hint-title">학교를 클릭하면 사라집니다</span><span class="hint-caption">Click the school to reveal the vacant site</span></span>
+      </button>
+      <div class="viewer-footer">
+        <p class="orbit-help"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="6" y="2" width="12" height="20" rx="6"/><path d="M12 6v5"/></svg>드래그하여 회전<span aria-hidden="true">·</span>휠로 확대</p>
+        <div id="reveal-note" class="reveal-note" hidden><p>학교는 사라졌지만,<br>그 자리는 아직 남아 있습니다.</p><button id="school-reset" type="button">학교 다시 보기</button></div>
+      </div>
+      <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+    </main>
+    <aside class="intro-panel" aria-label="프로젝트 소개">
+      <div class="panel-landscape" aria-hidden="true"><img src="poster.jpg" alt=""></div>
+      <div class="intro-copy">
+        <p>Through maps and data visualization,<br>this project explores school closures<br>and the changing status of former school sites.<br>It draws attention to the gap between a school closing<br>its doors and its space finding a new role<br>—and to the places still waiting.</p>
+        <p>As the school-age population declines,<br>schools in Seoul are closing or merging,<br>leaving behind spaces that once served their communities.<br>While some find new uses,<br>others remain without a clear purpose.</p>
+      </div>
+      <div class="dot-rail" aria-hidden="true"><span class="rail-line"></span><div class="rail-dots" id="rail-dots"></div></div>
+    </aside>
+  </div>
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/GLTFLoader.js"></script>
+  <script src="vendor/OrbitControls.js"></script>
+  <script src="model-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
